@@ -8,14 +8,11 @@ Abra `index.html` por um servidor (a Vercel faz isso sozinha).
 
 ## Como funciona o visual
 
-- Um único `<canvas>` WebGL fica atrás de tudo (`js/engine.js`).
-- Milhares de pontos com forma de **hemácia** (disco com o centro mais claro) mudam de forma a cada slide
-  (`js/shapes.js`): a linha da logo, a Ana, a jornada, os laudos espalhados que depois se organizam,
-  o raio-x duplicado, o corpo escaneado com a coluna em destaque, a linha do batimento.
-- Nas trocas de slide, hemácias grandes e desfocadas passam pela tela como um fluxo de sangue
-  (no lugar do "pó" da referência).
-- Cores e fontes vêm do app: azul-tinta `#0B1222` no branco, Fraunces nos títulos e Plus Jakarta Sans no texto.
-  O vermelho aparece pouco, só para destacar (hemácias, a dor, o que deu errado).
+- **DNA ao fundo** (): uma dupla hélice 3D feita de esferas com luz e brilho (WebGL). A cada slide ela muda de lugar, tamanho e inclinação, e gira mais rápido na troca.
+- **Transição líquida** (): uma faixa de tinta azul-escura, com bordas onduladas e gotas, atravessa a tela. Atrás dela já está o próximo slide.
+- **Imagens que se montam com líquido**: a foto da Ana e o QR code (dois líquidos, um contra o outro) se formam a partir de gotas.
+- **Peças realistas** (): laudos, hemogramas e receitas em HTML e raio-x gerado em canvas (nomes de clínicas e pacientes são fictícios).
+- Cores e fontes do app: azul-tinta  no branco, Fraunces nos títulos e Plus Jakarta Sans no texto. O vermelho aparece pouco, só para destacar.
 
 ## Engenharia reversa do PDF base (37 páginas → 16 slides)
 
