@@ -20,8 +20,8 @@ window.DNA = (function () {
     '  float dist = CAMZ - aP.z;',
     '  gl_Position = vec4(aP.x*F/uAspect/dist, aP.y*F/dist, 0.0, 1.0);',
     '  float def = abs(dist - CAMZ)/CAMZ;',
-    '  gl_PointSize = max(1.0, 2.0*aR.x*F/dist*uHalfH);',
-    '  vC = aC; vA = aR.y / (1.0 + def*def*4.0); vSoft = clamp(def*1.2, 0.0, 0.6);',
+    '  gl_PointSize = max(1.0, 2.0*aR.x*F/dist*uHalfH*(1.0 + def*2.5));',
+    '  vC = aC; vA = aR.y / (1.0 + def*def*4.0); vSoft = clamp(def*1.6, 0.0, 1.0);',
     '}'
   ].join('\n');
   var FS = [
@@ -34,8 +34,8 @@ window.DNA = (function () {
     '  float dif = max(dot(n, L), 0.0);',
     '  float spec = pow(max(dot(n, normalize(L + vec3(0.0,0.0,1.0))), 0.0), 48.0);',
     '  float rim = pow(1.0 - n.z, 2.5);',
-    '  vec3 c = vC*(0.28 + 0.85*dif) + vec3(1.0)*spec*0.75 + vec3(0.62,0.72,0.95)*rim*0.35;',
-    '  float aa = 1.0 - smoothstep(1.0 - 0.06 - vSoft, 1.0, r2);',
+    '  vec3 c = mix(vC*(0.55 + 0.45*dif), vec3(0.75,0.82,1.0), rim*0.4) + vec3(1.0)*spec*0.25;',
+    '  float aa = exp(-r2*(2.2 - vSoft*1.6)) * (1.0 - smoothstep(0.85, 1.0, r2));',
     '  float a = aa * vA;',
     '  gl_FragColor = vec4(c*a, a);',
     '}'
@@ -46,7 +46,7 @@ window.DNA = (function () {
   var twist = 0, spin = 0.25, boost = 0, ok = false;
 
   function hex(h) { return [parseInt(h.slice(1, 3), 16) / 255, parseInt(h.slice(3, 5), 16) / 255, parseInt(h.slice(5, 7), 16) / 255]; }
-  var C = { back: hex('#16233F'), phos: hex('#3A4D72'), A: hex('#2966FA'), T: hex('#A9C1FF'), G: hex('#DCE5F7'), C: hex('#5C7FD6'), R: hex('#D62839') };
+  var C = { back: hex('#1B2A4A'), phos: hex('#3D5585'), A: hex('#2966FA'), T: hex('#8FAAF0'), G: hex('#B9C8EC'), C: hex('#4A6BC9'), R: hex('#2966FA') };
 
   function build() {
     // [fase ao longo da fita, ângulo, raio(0..1), tamanho, cor]
@@ -54,16 +54,16 @@ window.DNA = (function () {
     for (var i = 0; i < BP; i++) {
       var x = -LEN / 2 + i * RISE, ang = i / TURN * Math.PI * 2;
       var b = seq[i % seq.length], pair = { A: 'T', T: 'A', G: 'C', C: 'G' }[b];
-      atoms.push([x, ang, 1, 0.2, C.back]); atoms.push([x, ang + GROOVE, 1, 0.2, C.back]);
+      atoms.push([x, ang, 1, 0.13, C.back]); atoms.push([x, ang + GROOVE, 1, 0.13, C.back]);
       // espinha (açúcar-fosfato): esferas menores entre os nucleotídeos
-      for (var k = 1; k <= 2; k++) {
-        var f = k / 3, xx = x + RISE * f, aa = ang + f / TURN * Math.PI * 2;
-        if (i < BP - 1) { atoms.push([xx, aa, 1, 0.14, C.phos]); atoms.push([xx, aa + GROOVE, 1, 0.14, C.phos]); }
+      for (var k = 1; k <= 4; k++) {
+        var f = k / 5, xx = x + RISE * f, aa = ang + f / TURN * Math.PI * 2;
+        if (i < BP - 1) { atoms.push([xx, aa, 1, 0.1, C.phos]); atoms.push([xx, aa + GROOVE, 1, 0.1, C.phos]); }
       }
       // par de bases: degraus entre as fitas
-      for (var j = 1; j <= 6; j++) {
-        var u = j / 7;
-        atoms.push([x, ang, u, 0.105, i % 13 === 6 ? C.R : (u < 0.5 ? C[b] : C[pair]), ang + GROOVE]);
+      for (var j = 1; j <= 9; j++) {
+        var u = j / 10;
+        atoms.push([x, ang, u, 0.06, i % 13 === 6 ? C.R : (u < 0.5 ? C[b] : C[pair]), ang + GROOVE]);
       }
     }
     data = new Float32Array(atoms.length * 8); order = new Array(atoms.length);
