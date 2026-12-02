@@ -1,40 +1,44 @@
 # IntegraVita · Pitch deck
 
 Deck em HTML para a feira e a apresentação de dezembro de 2026 (Squad Peak, Link School of Business).
-Abra `index.html` por um servidor (a Vercel faz isso sozinha).
+Abra por um servidor (a Vercel faz isso sozinha). Aberto direto do arquivo, o vídeo e algumas imagens podem não carregar.
 
 **Navegar:** setas ← →, espaço, clique (lado direito avança, lado esquerdo volta) ou deslizar no celular.
-`F` liga a tela cheia. `Home` e `End` vão para o começo e o fim.
+`F` liga a tela cheia. `Home` e `End` vão para o começo e o fim. Para abrir um slide: `#9` no fim do endereço.
 
 ## Como funciona o visual
 
-- **DNA ao fundo** (`js/dna.js`): uma dupla hélice 3D feita de esferas com luz e brilho (WebGL). A cada slide ela muda de lugar, tamanho e inclinação, e gira mais rápido na troca.
-- **Transição líquida** (`js/liquid.js`): uma faixa de tinta azul-escura, com bordas onduladas e gotas, atravessa a tela. Atrás dela já está o próximo slide.
-- **Imagens que se montam com líquido**: a foto da Ana e o QR code (dois líquidos, um contra o outro) se formam a partir de gotas.
-- **Peças realistas** (`js/art.js`): laudos, hemogramas e receitas em HTML e raio-x gerado em canvas (nomes de clínicas e pacientes são fictícios).
-- Cores e fontes do app: azul-tinta `#0B1222` no branco, Fraunces nos títulos e Plus Jakarta Sans no texto. O vermelho aparece pouco, só para destacar.
+- **A tinta** (`js/liquid.js`): a mesma lógica do "pó" da referência, só que líquida. Cada foto, cartão ou ilustração
+  derrete numa poça de tinta com o seu formato, a tinta escorre em gotas e forma os elementos do próximo slide.
+  Depois o conteúdo novo aparece por cima.
+- **A linha da marca**: o traço com laço da logo vira a linha da jornada, os três laços do mercado e o caminho do futuro.
+- **DNA** (`js/dna.js`): uma hélice 3D feita de partículas suaves, quase transparente, na borda da tela. Não aparece na capa.
+- **Peças reais**: foto da Ana e da família (do PDF), ilustrações do PDF redesenhadas em traço fino, laudos e raio-x
+  realistas (`js/art.js`), vídeo da demo do app (`assets/demo.webm`, gravado no modo visitante da feira, com exames fictícios)
+  e a tela real do Resumo do Caso (`assets/resumo.jpg`).
+- **Layout**: título no alto e centralizado, visual no centro, número e frase curta no canto inferior direito.
+- **Fontes e cores do app**: Fraunces (títulos) e Plus Jakarta Sans (texto); tinta `#0B1222` no branco; vermelho só para o que dá errado.
 
-## Engenharia reversa do PDF base (37 páginas → 16 slides)
+## Roteiro (16 slides) e de onde vem cada um no PDF base
 
-| PDF | Papel na história | Slide no deck |
+| Slide | Papel na história | PDF |
 |---|---|---|
-| 1–2 | Capa: marca e frase da empresa | 1 · Capa (logo, frase, Fernando da Vantel) |
-| 3–4 | Persona: a Ana, 35 anos, mãe do Felipe e da Clarisse | 2 · Esta é a Ana |
-| 5–9 | Público (30 a 45 anos) e a rotina que vira um nó | 2 e 4 |
-| 10–13 | Jornada da dor: consulta → exame → retorno → exame repetido → papelada | 3 · Um sintoma, muitas idas |
-| 9 | O caos (rabisco sobre a consulta) | 4 · Exames por todo lado + 60% |
-| 14 | Evidência: 70% dos eventos adversos graves por falta de informação | 5 · Falta informação |
-| 15 | Evidência: R$ 240 bi, exame duplicado entre as causas; 60% das mães cansadas | 6 · O mesmo exame, duas vezes |
-| 16 | Solução (MVP): histórico dos filhos num só lugar | 7 · Tudo num só lugar |
-| 17 | Experiência: Reunir, Organizar, Consultar, Compartilhar | 8 · Como funciona |
-| 16–17 (passo 04) | O que o médico recebe: linha do tempo, pendências, Resumo do Caso | 9 · O médico vê o caso inteiro |
-| 18 | Modelo de receita: B2C, mensalidade + taxa de uso | 10 · Modelo de negócio |
-| 19–20, 37 | "Por que me importar?" e tamanho de mercado (TAM 17,5 mi · SAM 7,1 mi · SOM 71 mil) | 11 · Mercado |
-| 21–24 | Concorrência: Einstein e Sírio-Libanês só guardam o que é deles | 12 · Cada hospital guarda o seu |
-| 25–32, 36 | Futuro: B2C → B2B (planos de saúde) → novos públicos (casais, pets, atletas) | 13 · Para onde vamos |
-| 35 | Time | 14 · Time |
-| 33 | Frase de fechamento | 15 · Menos tempo organizando, mais tempo cuidando |
-| 34 | Chamada final | 16 · CTA: Venha fazer parte (QR para o app) |
+| 1 · Capa | Logo, frase da empresa, Fernando da Vantel | 1–2 |
+| 2 · Esta é a Ana | Persona: 35 anos, mãe do Felipe e da Clarisse (foto dela e dos filhos) | 3–4 |
+| 3 · Um sintoma, muitas idas | Jornada da dor: sintoma → consulta → exame → retorno → exame de novo | 5–13 |
+| 4 · Exames por todo lado | O caos: WhatsApp, papel, e-mail, galeria · 60% das mães cansadas | 9, 15 |
+| 5 · Falta informação | Prontuário vazio · 70% dos eventos graves | 14 |
+| 6 · O mesmo exame, duas vezes | Dois raio-x iguais · R$ 240 bi de desperdício | 15 |
+| 7 · Tudo num só lugar | Vídeo da demo do app | 16 |
+| 8 · Como funciona | Reunir, Organizar, Consultar, Compartilhar | 17 |
+| 9 · O médico vê o caso inteiro | Pilha de papel → 1 página (Resumo do Caso real) | 16–17 |
+| 10 · De mãe para mãe | Indicação no grupo de WhatsApp · B2C, mensalidade + taxa de uso | 18 |
+| 11 · Quantas mães podemos ajudar | TAM 17,5 mi · SAM 7,1 mi · SOM 71 mil mães | 19–20, 37 |
+| 12 · Cada hospital só guarda os próprios exames | Einstein, Sírio-Libanês, laboratório → tudo junto na IntegraVita | 21–24 |
+| 13 · Para onde vamos | Mães → planos de saúde → casais, pets, atletas | 25–32 |
+| 14 · Time | Fotos soltas, sem hierarquia (nomes e foto do CTO a completar) | 35 |
+| 15 · Frase | Menos tempo organizando, mais tempo cuidando | 33 |
+| 16 · CTA | Venha fazer parte + QR para o app | 34 |
 
 ## Fontes dos números (para a fala)
 
@@ -42,4 +46,4 @@ Abra `index.html` por um servidor (a Vercel faz isso sozinha).
 - **R$ 240 bi** de desperdício, com a duplicação de exames entre os principais fatores: Medscape.
 - **60%** das 60 mães entrevistadas se cansam muito dessa dor: entrevistas do time.
 - **TAM 17,5 mi / SAM 7,1 mi / SOM 71 mil mães**: IBGE (Censo 2022, PNAD TIC 2025), Cetic.br (TIC Domicílios 2025), PNS 2019; SOM = 1% do SAM em 12 meses (meta do time).
-- **53 mi** de beneficiários de planos de saúde: ANS, agosto de 2026.
+- **53 mi** de beneficiários de planos de saúde (para a fala do slide 13): ANS, agosto de 2026.
