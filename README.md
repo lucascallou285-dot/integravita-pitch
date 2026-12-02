@@ -10,10 +10,10 @@ Abra por um servidor (a Vercel faz isso sozinha). Aberto direto do arquivo, o v�
 
 - **Animações simples**: o slide antigo some (fade) e os elementos do novo aparecem subindo de leve, um depois do outro.
 - **Peças reais**: foto da Ana e da família (do PDF), ilustrações do PDF redesenhadas em traço fino, laudos e raio-x
-  realistas (), vídeo da demo do app (, gravado no modo visitante da feira, com exames fictícios)
-  e a tela real do Resumo do Caso ().
+  realistas (`js/art.js`), vídeo da demo do app (`assets/demo.webm`, gravado no modo visitante da feira, com exames fictícios)
+  e a tela real do Resumo do Caso (`assets/resumo.jpg`).
 - **Layout**: título no alto e centralizado, visual no centro, número e frase curta no canto inferior direito.
-- **Fontes e cores do app**: Fraunces (títulos) e Plus Jakarta Sans (texto); tinta  no branco; vermelho só para o que dá errado.
+- **Fontes e cores do app**: Fraunces (títulos) e Plus Jakarta Sans (texto); tinta `#0B1222` no branco; vermelho só para o que dá errado.
 
 ## Roteiro (16 slides) e de onde vem cada um no PDF base
 
@@ -42,5 +42,5 @@ Abra por um servidor (a Vercel faz isso sozinha). Aberto direto do arquivo, o v�
 - **R$ 240 bi** de desperdício, com a duplicação de exames entre os principais fatores: Medscape.
 - **60%** das 60 mães entrevistadas se cansam muito dessa dor: entrevistas do time.
 - **Mercado em reais** (planos de saúde, por ano): R$ 55,9 bi gastos com exames, R$ 14–22 bi desnecessários (25% a 40%), R$ 5–8 bi sem a informação (35%). Fontes: ANS (ago/2026), IESS (despesas 2025 e estudos de desperdício), Commonwealth Fund (2016), Capilheira e Santos (2006). São valores em jogo, não receita da IntegraVita.
-- **Mães (para a fala)**: TAM 17,5 mi / SAM 7,1 mi / SOM 71 mil mães**: IBGE (Censo 2022, PNAD TIC 2025), Cetic.br (TIC Domicílios 2025), PNS 2019; SOM = 1% do SAM em 12 meses (meta do time).
+- **Mães (para a fala)**: TAM 17,5 mi / SAM 7,1 mi / SOM 71 mil mães: IBGE (Censo 2022, PNAD TIC 2025), Cetic.br (TIC Domicílios 2025), PNS 2019; SOM = 1% do SAM em 12 meses (meta do time).
 - **53 mi** de beneficiários de planos de saúde (para a fala do slide 13): ANS, agosto de 2026.
