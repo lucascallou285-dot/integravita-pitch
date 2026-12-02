@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>IntegraVita · Pitch</title>
+  <meta name="description" content="IntegraVita: a saúde da família, organizada.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="IntegraVita · Pitch">
+  <meta property="og:description" content="A saúde da família, organizada.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-cover">
+  <!-- DNA ao fundo (js/dna.js) -->
+  <canvas id="dna" aria-hidden="true"></canvas>
+
+  <img class="brand" src="assets/logo-h.svg" alt="IntegraVita" width="1280" height="180">
+  <main id="deck" aria-live="polite"></main>
+
+  <!-- a faixa de líquido das transições (js/liquid.js) -->
+  <canvas id="wipe" aria-hidden="true"></canvas>
+
+  <nav class="ctrl" aria-label="Navegação">
+    <button id="prev" type="button" aria-label="Slide anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button id="next" type="button" aria-label="Próximo slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </nav>
+  <div class="progress" aria-hidden="true"><i></i></div>
+
+  <img id="img-qr" src="assets/qr.svg" alt="" hidden>
+
+  <script src="js/art.js"></script>
+  <script src="js/dna.js"></script>
+  <script src="js/liquid.js"></script>
+  <script src="js/deck.js"></script>
+</body>
+</html>
